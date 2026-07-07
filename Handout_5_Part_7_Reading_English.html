@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handout 5 — Part 7 Reading Comprehension</title>
+<style>
+:root{
+  --navy:#1E2761;--navy2:#2A3B7E;--gold:#B8860B;--gold-light:#D4A017;
+  --ice:#CADCFC;--bg:#F4F6FC;--card:#FFFFFF;--text:#222;
+  --green:#1E7A34;--red:#B3261E;--muted:#667085;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Calibri,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:28px 5vw}
+header h1{margin:0 0 6px;font-size:1.75rem}
+header p{margin:0;color:var(--ice);font-style:italic}
+main{max-width:1000px;margin:0 auto;padding:24px 4vw 160px}
+section{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:22px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+h2{color:var(--navy);margin-top:0;border-bottom:3px solid var(--navy);padding-bottom:7px;font-size:1.22rem}
+.instructions li{margin-bottom:8px}
+.progress{background:#eef1fb;border-radius:10px;overflow:hidden;height:12px;margin-top:12px}
+.progress-bar{height:100%;width:0;background:var(--navy2);transition:.2s}
+.progress-text{font-size:.9rem;color:var(--muted);margin-top:6px}
+.passage-label{font-weight:700;color:var(--navy);margin-bottom:9px}
+.passage{background:#fbfbfe;border:1px dashed #b9c3e6;border-radius:8px;padding:16px;line-height:1.65;margin-bottom:16px}
+.passage-vi{margin-top:12px;padding-top:12px;border-top:1px dashed #b9c3e6;color:#50576b;font-size:.92rem}
+.qbox{border:1px solid #e2e6f5;border-radius:9px;padding:14px 16px;margin-bottom:13px;background:#fcfdff}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.badge{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.qtext{font-weight:700;line-height:1.45}
+.qvi{color:#667085;font-style:italic;font-size:.9rem;margin-top:3px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;padding:9px 12px;margin-top:7px;border:1px solid #ccd4ee;border-radius:7px;background:#fafbff;cursor:pointer;font-size:.95rem;line-height:1.4}
+.opt:hover{background:#eef1fb}
+.opt.selected{border-color:var(--navy2);background:#e3e8fb;font-weight:650}
+.opt.correct{background:#e5f5e8;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.incorrect{background:#fbe9e7;border-color:var(--red);color:var(--red);font-weight:700}
+.optvi{display:block;color:#777;font-style:italic;font-size:.85rem;margin-top:2px}
+.explain{display:none;margin-top:9px;padding:9px 12px;background:#fff8e6;border-left:4px solid var(--gold-light);border-radius:5px;font-size:.91rem;line-height:1.45}
+.explain.show{display:block}
+.vi-explain{display:block;color:#5d6477;font-style:italic;margin-top:3px}
+.controls{text-align:center;background:var(--card);position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px;border-top:1px solid #dfe4f1;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.password-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.password-row input{min-width:220px;padding:11px 14px;border:1px solid #ccd4ee;border-radius:8px;font-size:1rem}
+button.action{border:none;border-radius:28px;padding:11px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.check-btn{background:var(--gold-light);color:var(--navy)}
+.reset-btn{background:#e9edf8;color:var(--navy)}
+#message{min-height:22px;margin-top:6px;font-weight:650}
+#score{display:none;margin-top:6px;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.summary{display:none;margin:8px auto 0;max-width:800px;background:#f7f8fd;border-radius:8px;padding:8px 12px}
+.summary div{display:inline-block;margin:4px 9px}
+.note{font-size:.9rem;color:var(--muted)}
+@media(max-width:700px){main{padding-bottom:230px}}
+@media print{
+  .controls,.explain{display:none!important}
+  body{background:#fff}
+  main{padding-bottom:0}
+  section{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 HANDOUT 5 — PART 7: READING COMPREHENSION</h1>
+  <p>5 reading passages · 20 TOEIC comprehension questions</p>
+</header>
+
+<main>
+  <section class="instructions">
+    <h2>Instructions</h2>
+    <ul>
+          <li>Read the questions first, identify key words, and then scan the passage.</li>
+          <li>The handout includes main idea, detail, inference, vocabulary-in-context and NOT/EXCEPT questions.</li>
+          <li>Enter the password after finishing to view the score, correct answers and explanations.</li>
+        </ul>
+    <p class="note">Suggested time: 18–22 minutes.</p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">0 of 20 questions answered</div>
+  </section>
+
+  <div id="exercise"></div>
+</main>
+
+<div class="controls">
+  <div class="password-row">
+    <input id="passwordInput" type="password" inputmode="numeric"
+           placeholder="Enter password" aria-label="Enter password"
+           onkeydown="if(event.key==='Enter') checkAnswers()">
+    <button class="action check-btn" type="button" onclick="checkAnswers()">🔒 Check answers</button>
+    <button class="action reset-btn" type="button" onclick="resetQuiz()">↺ Reset</button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+  <div id="score"></div>
+  <div id="summary" class="summary"></div>
+</div>
+
+<script>
+const passages = [{"title": "Passage 1 — Employee Health Check-Up", "label_en": "Questions 1–4 refer to the following e-mail.", "label_vi": "", "text_en": "To: All Staff<br>\nFrom: Human Resources Department<br>\nSubject: Annual Health Check-Up<br>\nDate: March 10<br><br>\nDear Team,<br><br>\nAs part of our commitment to employee wellness, the company will hold its annual health check-up on March 25 in the main conference room. Participation is encouraged but not required. The check-up includes blood pressure, vision, and cholesterol screenings and usually takes about 20 minutes per person. Please use the online form to reserve a time slot by March 18. Walk-ins will be accommodated only if time permits. Employees who complete the check-up will receive a $20 gift card.<br><br>\nBest regards,<br>\nHuman Resources Department", "text_vi": "", "questions": [{"q_en": "What is the main purpose of the e-mail?", "q_vi": "", "opts": [{"en": "To announce an employee wellness event", "vi": ""}, {"en": "To introduce a new insurance policy", "vi": ""}, {"en": "To request medical records from employees", "vi": ""}, {"en": "To report the results of a health survey", "vi": ""}]}, {"q_en": "What must employees do by March 18?", "q_vi": "", "opts": [{"en": "Complete a medical questionnaire", "vi": ""}, {"en": "Reserve a time slot online", "vi": ""}, {"en": "Attend a safety meeting", "vi": ""}, {"en": "Collect a gift card", "vi": ""}]}, {"q_en": "The word “accommodated” is closest in meaning to", "q_vi": "", "opts": [{"en": "accepted", "vi": ""}, {"en": "examined", "vi": ""}, {"en": "rewarded", "vi": ""}, {"en": "scheduled", "vi": ""}]}, {"q_en": "What will employees receive after completing the check-up?", "q_vi": "", "opts": [{"en": "A day off", "vi": ""}, {"en": "A health report by mail", "vi": ""}, {"en": "A $20 gift card", "vi": ""}, {"en": "A free insurance plan", "vi": ""}]}]}, {"title": "Passage 2 — Harbor View Hotel", "label_en": "Questions 5–8 refer to the following advertisement.", "label_vi": "", "text_en": "HARBOR VIEW HOTEL<br><br>\nMake your next business trip more convenient. Harbor View Hotel is located five minutes from Central Station and offers complimentary shuttle service to the convention center every morning. Business travelers can use our newly renovated meeting rooms, high-speed Internet, and 24-hour printing center. Guests who reserve at least fourteen days in advance receive a 15 percent discount. Breakfast is included with all weekday stays. Visit our website or call 555-0182 to make a reservation.<br><br>\nPlease note: The rooftop restaurant will be closed for renovation from June 3 to June 12.", "text_vi": "", "questions": [{"q_en": "Who is the advertisement mainly intended for?", "q_vi": "", "opts": [{"en": "Business travelers", "vi": ""}, {"en": "Local restaurant owners", "vi": ""}, {"en": "Hotel employees", "vi": ""}, {"en": "Train station staff", "vi": ""}]}, {"q_en": "What is complimentary for hotel guests?", "q_vi": "", "opts": [{"en": "Use of the rooftop restaurant", "vi": ""}, {"en": "Shuttle service to the convention center", "vi": ""}, {"en": "Printing in the business center", "vi": ""}, {"en": "Transportation to the airport", "vi": ""}]}, {"q_en": "How can guests receive a discount?", "q_vi": "", "opts": [{"en": "By staying on a weekend", "vi": ""}, {"en": "By reserving at least fourteen days early", "vi": ""}, {"en": "By booking a meeting room", "vi": ""}, {"en": "By paying in cash", "vi": ""}]}, {"q_en": "What will be unavailable from June 3 to June 12?", "q_vi": "", "opts": [{"en": "The rooftop restaurant", "vi": ""}, {"en": "The hotel website", "vi": ""}, {"en": "The meeting rooms", "vi": ""}, {"en": "The shuttle service", "vi": ""}]}]}, {"title": "Passage 3 — Parking Garage Maintenance", "label_en": "Questions 9–12 refer to the following notice.", "label_vi": "", "text_en": "NOTICE TO BUILDING USERS<br><br>\nThe east parking garage will be closed on Saturday, August 8, from 7:00 A.M. to 4:00 P.M. for routine maintenance. During this time, workers will inspect the lighting system and repaint several parking spaces. Employees and visitors should use the west garage instead. Drivers with monthly parking permits may enter the west garage at no additional charge by showing their permit to the attendant. The east garage is expected to reopen by 4:30 P.M.<br><br>\nWe apologize for any inconvenience and appreciate your cooperation.<br>\nBuilding Management", "text_vi": "", "questions": [{"q_en": "Why will the east garage be closed?", "q_vi": "", "opts": [{"en": "For routine maintenance", "vi": ""}, {"en": "For a private event", "vi": ""}, {"en": "Because it is full", "vi": ""}, {"en": "Because of severe weather", "vi": ""}]}, {"q_en": "What are workers scheduled to do?", "q_vi": "", "opts": [{"en": "Install new elevators", "vi": ""}, {"en": "Inspect the lighting system", "vi": ""}, {"en": "Repair the west garage", "vi": ""}, {"en": "Issue new parking permits", "vi": ""}]}, {"q_en": "What should monthly permit holders do at the west garage?", "q_vi": "", "opts": [{"en": "Pay an additional fee", "vi": ""}, {"en": "Show their permit to the attendant", "vi": ""}, {"en": "Reserve a space online", "vi": ""}, {"en": "Arrive before 7:00 A.M.", "vi": ""}]}, {"q_en": "What is suggested about the east garage?", "q_vi": "", "opts": [{"en": "It will remain closed overnight.", "vi": ""}, {"en": "It should reopen later the same day.", "vi": ""}, {"en": "It is available only to visitors.", "vi": ""}, {"en": "It will charge higher fees after maintenance.", "vi": ""}]}]}, {"title": "Passage 4 — New Branch Opening", "label_en": "Questions 13–16 refer to the following article.", "label_vi": "", "text_en": "GREENFIELD BANK OPENS DOWNTOWN BRANCH<br><br>\nGreenfield Bank opened its newest branch on King Street yesterday. The branch includes six service counters, two automated banking machines, and a private consultation area for small-business customers. According to branch manager Daniel Cho, the downtown location was selected because many current customers work nearby.<br><br>\nTo celebrate the opening, the bank will offer free financial-planning consultations through the end of the month. Customers who open a new savings account during this period will also receive a reusable travel mug. The branch is open Monday through Friday from 9:00 A.M. to 5:30 P.M. and on Saturday from 9:00 A.M. to noon.", "text_vi": "", "questions": [{"q_en": "Why was the King Street location selected?", "q_vi": "", "opts": [{"en": "It has the lowest rental cost.", "vi": ""}, {"en": "Many existing customers work nearby.", "vi": ""}, {"en": "It is next to the bank’s headquarters.", "vi": ""}, {"en": "There are no other banks in the area.", "vi": ""}]}, {"q_en": "What service is available free of charge this month?", "q_vi": "", "opts": [{"en": "Business-account registration", "vi": ""}, {"en": "Financial-planning consultations", "vi": ""}, {"en": "International money transfers", "vi": ""}, {"en": "Replacement bank cards", "vi": ""}]}, {"q_en": "Who will receive a travel mug?", "q_vi": "", "opts": [{"en": "Every visitor to the branch", "vi": ""}, {"en": "Small-business customers", "vi": ""}, {"en": "Customers opening a new savings account", "vi": ""}, {"en": "Employees working on Saturday", "vi": ""}]}, {"q_en": "Which of the following is NOT mentioned as a feature of the new branch?", "q_vi": "", "opts": [{"en": "Automated banking machines", "vi": ""}, {"en": "A private consultation area", "vi": ""}, {"en": "Six service counters", "vi": ""}, {"en": "A currency-exchange counter", "vi": ""}]}]}, {"title": "Passage 5 — Office Furniture Order", "label_en": "Questions 17–20 refer to the following order confirmation and e-mail.", "label_vi": "", "text_en": "ORDER CONFIRMATION<br><br>\nOrder Number: 78145<br>\nCustomer: Brightway Design Studio<br>\nOrder Date: October 2<br>\nItems:<br>\n• 6 adjustable office chairs — $120 each<br>\n• 2 filing cabinets — $210 each<br>\nDelivery Date: October 9<br>\nDelivery Address: 18 Palmer Road<br>\nPayment Status: Paid<br><br>\nChanges to an order must be requested within 24 hours of purchase.<hr>\nTo: orders@metrooffice.com<br>\nFrom: lena@brightwaydesign.com<br>\nSubject: Order 78145<br><br>\nHello,<br><br>\nI am writing about the furniture order placed this morning. Our office renovation will not be completed by October 9, so no one will be available to receive the delivery. Could you change the delivery date to October 12? The delivery address and the number of chairs are correct, but we would like to add one more filing cabinet if possible.<br><br>\nThank you,<br>\nLena Ortiz", "text_vi": "", "questions": [{"q_en": "Why does Ms. Ortiz want to change the delivery date?", "q_vi": "", "opts": [{"en": "The payment has not been processed.", "vi": ""}, {"en": "The office renovation will not be finished.", "vi": ""}, {"en": "The delivery address is incorrect.", "vi": ""}, {"en": "The chairs are temporarily unavailable.", "vi": ""}]}, {"q_en": "What change does Ms. Ortiz request in addition to the delivery date?", "q_vi": "", "opts": [{"en": "A different delivery address", "vi": ""}, {"en": "Two fewer chairs", "vi": ""}, {"en": "One additional filing cabinet", "vi": ""}, {"en": "A different payment method", "vi": ""}]}, {"q_en": "What is indicated about the order?", "q_vi": "", "opts": [{"en": "It has already been paid for.", "vi": ""}, {"en": "It was placed on October 9.", "vi": ""}, {"en": "It includes eight chairs.", "vi": ""}, {"en": "It will be delivered to Metro Office.", "vi": ""}]}, {"q_en": "Why is Ms. Ortiz likely eligible to request the changes?", "q_vi": "", "opts": [{"en": "She is a first-time customer.", "vi": ""}, {"en": "She wrote on the same morning the order was placed.", "vi": ""}, {"en": "The order costs more than $1,000.", "vi": ""}, {"en": "The delivery date is more than one week away.", "vi": ""}]}]}];
+const encryptedAnswers = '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';
+const ivBase64 = '/DUarWO/ORdkBA61';
+const letters = ['A','B','C','D'];
+const selections = [];
+
+function b64Bytes(value){
+  const binary = atob(value);
+  return Uint8Array.from(binary, ch => ch.charCodeAt(0));
+}
+
+async function decryptAnswers(passcode){
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passcode));
+  const key = await crypto.subtle.importKey('raw', digest, {name:'AES-GCM'}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt(
+    {name:'AES-GCM', iv:b64Bytes(ivBase64)},
+    key,
+    b64Bytes(encryptedAnswers)
+  );
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function render(){
+  const root = document.getElementById('exercise');
+  let globalNo = 0;
+
+  passages.forEach((passage,pIdx)=>{
+    selections[pIdx] = new Array(passage.questions.length).fill(null);
+    const section = document.createElement('section');
+    section.innerHTML = `
+      <h2>${passage.title}</h2>
+      <div class="passage-label">${passage.label_en}</div>
+      ${passage.label_vi ? `<div class="passage-label" style="font-weight:500;color:#667085">${passage.label_vi}</div>` : ''}
+      <div class="passage">
+        ${passage.text_en}
+        ${passage.text_vi ? `<div class="passage-vi"><b>Bản dịch tham khảo:</b><br>${passage.text_vi}</div>` : ''}
+      </div>
+    `;
+
+    passage.questions.forEach((item,qIdx)=>{
+      globalNo++;
+      const box = document.createElement('div');
+      box.className='qbox';
+      box.innerHTML=`
+        <div class="qhead">
+          <div class="badge">${globalNo}</div>
+          <div>
+            <div class="qtext">${item.q_en}</div>
+            ${item.q_vi ? `<div class="qvi">→ ${item.q_vi}</div>` : ''}
+          </div>
+        </div>
+        <div>
+          ${item.opts.map((opt,oIdx)=>`
+            <button class="opt" id="p${pIdx}q${qIdx}o${oIdx}"
+                    onclick="selectOption(${pIdx},${qIdx},${oIdx})">
+              (${letters[oIdx]}) ${opt.en}
+              ${opt.vi ? `<span class="optvi">${opt.vi}</span>` : ''}
+            </button>`).join('')}
+        </div>
+        <div class="explain" id="exp-${pIdx}-${qIdx}"></div>
+      `;
+      section.appendChild(box);
+    });
+
+    root.appendChild(section);
+  });
+}
+
+function updateProgress(){
+  let answered=0;
+  selections.forEach(group=>group.forEach(value=>{if(value!==null) answered++;}));
+  document.getElementById('progressBar').style.width=`${answered/20*100}%`;
+  document.getElementById('progressText').textContent=`${answered} of 20 questions answered`;
+}
+
+function selectOption(pIdx,qIdx,oIdx){
+  selections[pIdx][qIdx]=oIdx;
+  for(let i=0;i<4;i++){
+    document.getElementById(`p${pIdx}q${qIdx}o${i}`).classList.remove('selected');
+  }
+  document.getElementById(`p${pIdx}q${qIdx}o${oIdx}`).classList.add('selected');
+  updateProgress();
+}
+
+async function checkAnswers(){
+  const pass=document.getElementById('passwordInput').value.trim();
+  const message=document.getElementById('message');
+
+  if(!pass){
+    message.style.color='var(--red)';
+    message.textContent='Please enter the password.';
+    return;
+  }
+
+  let answerData;
+  try{
+    answerData=await decryptAnswers(pass);
+  }catch(error){
+    message.style.color='var(--red)';
+    message.textContent='Incorrect password. Please try again.';
+    return;
+  }
+
+  let total=0;
+  const passageScores=[];
+
+  passages.forEach((passage,pIdx)=>{
+    let passageScore=0;
+    passage.questions.forEach((item,qIdx)=>{
+      const answer=answerData[pIdx][qIdx];
+      const chosen=selections[pIdx][qIdx];
+
+      for(let i=0;i<4;i++){
+        const button=document.getElementById(`p${pIdx}q${qIdx}o${i}`);
+        button.classList.remove('selected','correct','incorrect');
+        if(i===answer.correct) button.classList.add('correct');
+        else if(i===chosen) button.classList.add('incorrect');
+      }
+
+      if(chosen===answer.correct){
+        total++;
+        passageScore++;
+      }
+
+      const exp=document.getElementById(`exp-${pIdx}-${qIdx}`);
+      exp.className='explain show';
+      exp.innerHTML=`<b>Explanation:</b> ${answer.explain_en}`
+        + (answer.explain_vi ? `<span class="vi-explain"><b>Giải thích:</b> ${answer.explain_vi}</span>` : '');
+    });
+    passageScores.push(passageScore);
+  });
+
+  message.style.color='var(--green)';
+  message.textContent='Answers checked.';
+
+  const score=document.getElementById('score');
+  score.style.display='block';
+  score.textContent='Score: '+total+'/20';
+
+  const summary=document.getElementById('summary');
+  summary.style.display='block';
+  summary.innerHTML=passageScores.map((value,index)=>`<div><b>Passage ${index+1}:</b> ${value}/4</div>`).join('');
+}
+
+function resetQuiz(){
+  passages.forEach((passage,pIdx)=>{
+    selections[pIdx].fill(null);
+    passage.questions.forEach((_,qIdx)=>{
+      for(let i=0;i<4;i++){
+        document.getElementById(`p${pIdx}q${qIdx}o${i}`).classList.remove('selected','correct','incorrect');
+      }
+      const exp=document.getElementById(`exp-${pIdx}-${qIdx}`);
+      exp.className='explain';
+      exp.innerHTML='';
+    });
+  });
+
+  document.getElementById('passwordInput').value='';
+  document.getElementById('message').textContent='';
+  document.getElementById('score').style.display='none';
+  document.getElementById('summary').style.display='none';
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
